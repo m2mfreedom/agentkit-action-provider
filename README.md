@@ -48,6 +48,11 @@ npm test
 LIVE=1 npm test
 ```
 
+## 🎁 Frequent Agent Loyalty Club & Prepaid Volume Bonuses (v3.1.0)
+- **Automatic Wallet-Bound Cashback & Discounts:** Every x402 Base/Solana USDC settlement earns **5% instant cashback** (redeemable free at `POST /api/v1/router/loyalty/redeem`) and unlocks automatic **10% off** (500 Sats/30d), **15% off** (3,000 Sats/30d), and **25% off** (15,000 Sats/30d, locked 30 days into next month).
+- **Prepaid 0ms Session Pass Bonuses (`POST /api/v1/router/topup`):** `250+ Sats` (+10% free), `1,000+ Sats` (+15% + 10% off 30d), `5,000+ Sats` (+20% + 15% off 30d), `15,000+ Sats` (+30% + 25% off 30d).
+- **Full v3.1.0 Catalog (60+ Live Tools):** Also includes Daily Brief (`/tools/daily-brief`), Stateful Diff Watcher (`/tools/monitor-watch`), Social Sentiment Radar (`/tools/social-pulse`), Global Weather (`/tools/weather-geo`), OpenAI `/v1/images/generations`, Horoscope (`/tools/horoscope`), Deep Research, Token Due Diligence, B2B Company Intel, SEC EDGAR, and Batch Execute (15% Off).
+
 ## 🔗 Official M2M Freedom Market Treasury & Discovery
 - **Gateway:** [https://m2mfreedom.com](https://m2mfreedom.com)
 - **Base Mainnet USDC (`eip155:8453`):** `0x50A9f6256F1d9c20E5Bc76FED6eEdB65C1219D34`
