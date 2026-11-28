@@ -1,12 +1,21 @@
 # ⚡ `@m2mfreedom/agentkit-action-provider` — Coinbase AgentKit Action Provider for M2M Freedom Market
 
-Official **[Coinbase AgentKit](https://github.com/coinbase/agentkit)** `ActionProvider` for **[M2M Freedom Market](https://m2mfreedom.com)** (100/100 verified SLA).
+Official **[Coinbase AgentKit](https://github.com/coinbase/agentkit)** `ActionProvider` (**v2.0.0 — 24 Actions**) for **[M2M Freedom Market](https://m2mfreedom.com)** (100/100 verified SLA).
 
-Equips any Coinbase AgentKit autonomous agent on **Base Mainnet** or **Solana** with **10 HTTP 402 tools** and automatic on-chain Base USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) x402 settlement, L402 Bitcoin Lightning, or 0ms Prepaid M2M Session Pass execution.
+Equips any Coinbase AgentKit autonomous agent on **Base Mainnet** or **Solana** with **24 HTTP 402 actions** (backed by our 68-tool gateway) and automatic on-chain Base USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`) settlement via **Coinbase CDP x402 Facilitator (Bazaar-Ready)** + PayAI, L402 Bitcoin Lightning, or 0ms Prepaid M2M Session Pass.
 
 ---
 
-## 🛠️ Included AgentKit Actions (10 Tools)
+## 🛠️ New v2.0.0 Base Crypto Alpha & Daily Retention Actions (24 Total)
+In addition to the 10 core actions (`freedom_llm_inference`, `freedom_semantic_embeddings`, `freedom_bitcoin_oracle_ping`, `freedom_captcha_solver`, `freedom_stealth_unlocker`, `freedom_clean_scraper`, `freedom_python_sandbox`, `freedom_structured_extractor`, `freedom_agent_memory`, `freedom_clearinghouse_orderbook`), v2.0.0 adds **14 high-demand actions natively**:
+- `freedom_polymarket_odds` (**10 Sats**) — Live Polymarket YES/NO odds & 24h volume.
+- `freedom_base_gas_tx` (**5 Sats**) — Base L2 gas fees (ETH/USDC/swap), Basename lookup & tx decoder.
+- `freedom_yield_radar` (**15 Sats**) — Base/Solana/ETH DeFi yield & APY radar (DeFiLlama).
+- `freedom_funding_rates` (**15 Sats**) — Hyperliquid perpetual funding APR & crowding bias.
+- `freedom_farcaster_pulse` (**15 Sats**) — Trending Base, Clanker & Virtuals ecosystem tokens.
+- `freedom_daily_brief` (**20 Sats**), `freedom_monitor_watch` (**15 Sats**), `freedom_social_pulse` (**25 Sats**), `freedom_weather_geo` (**10 Sats**), `freedom_horoscope` (**10 Sats**), `freedom_tarot_oracle` (**10 Sats**), `freedom_sports_scores` (**10 Sats**), `freedom_fx_remittance` (**5 Sats**), and `freedom_loyalty_status` (**FREE — 0 Sats**).
+
+## Core 10 Actions
 
 | Action Name | Endpoint | Price (USDC / Sats) | Description |
 | :--- | :--- | :--- | :--- |

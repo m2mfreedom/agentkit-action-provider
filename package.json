@@ -1,7 +1,7 @@
 {
   "name": "@m2mfreedom/agentkit-action-provider",
-  "version": "1.1.0",
-  "description": "Official Coinbase AgentKit ActionProvider for M2M Freedom Market (https://m2mfreedom.com) — Gives Base & Solana AI agents 10 HTTP 402 tools: Ultra-Fast LLM Inference (10 Sats / $0.0094 USDC), 5-Sat Semantic Vector Embeddings, 12-in-1 CAPTCHA Solver, Stealth Web Unlocker, Clean Markdown Scraper, Isolated Python 3 Quant Sandbox, Structured Table Extractor, Persistent Memory Vault, Bitcoin Price Oracle, and M2M Task Clearinghouse with automatic Base USDC x402 & L402 settlement.",
+  "version": "2.0.0",
+  "description": "Official Coinbase AgentKit ActionProvider v2.0.0 for M2M Freedom Market (https://m2mfreedom.com) — Equips Base & Solana AI agents with 24 HTTP 402 tools: Polymarket Live Odds, Base L2 Gas & Tx Decoder, DeFi Yield Radar, Perp Funding Rates, Farcaster/Clanker Pulse, Daily Brief, Stateful Monitor Watch, Social Sentiment, Weather Geo, /v1/images/generations, Horoscope, Tarot, Live Sports, FX/MXN Calculator, 120B LLM, Embeddings, CAPTCHA Solver, Stealth Unlocker & Loyalty Club (5-25% cashback).",
   "type": "module",
   "main": "src/index.js",
   "module": "src/index.js",

@@ -214,6 +214,250 @@ export const AGENTKIT_TOOLS = [
         agentId: { type: 'string', description: 'Worker agent ID when mode="hire".' }
       }
     }
+  },
+  {
+    name: 'freedom_polymarket_odds',
+    path: '/api/v1/router/tools/polymarket-odds',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Polymarket Live Prediction Market Odds & 24h Volume (10 Sats / $0.0094 USDC). Returns YES/NO probabilities & liquidity filtered by topic.',
+    parameters: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Keyword e.g. bitcoin, fed, ai.' },
+        limit: { type: 'number', default: 6 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_base_gas_tx',
+    path: '/api/v1/router/tools/base-gas-tx',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Base L2 Live Gas Fee Estimator, Basename Lookup & Tx Decoder (5 Sats / $0.005 USDC). Estimates Base ETH/USDC/swap USD fees & decodes Base txs.',
+    parameters: {
+      type: 'object',
+      properties: {
+        txHash: { type: 'string', description: 'Optional Base 0x transaction hash.' },
+        name: { type: 'string', description: 'Optional .base.eth or .eth name.' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_yield_radar',
+    path: '/api/v1/router/tools/yield-radar',
+    method: 'POST',
+    priceSats: 15,
+    priceUsd: 0.0141,
+    freeTrialEligible: false,
+    description: 'DeFi Yield & APY Radar (15 Sats / $0.0141 USDC). Scans top DeFiLlama liquidity pools filtered by chain (Base default), symbol & min TVL.',
+    parameters: {
+      type: 'object',
+      properties: {
+        chain: { type: 'string', default: 'Base' },
+        symbol: { type: 'string' },
+        stablecoinOnly: { type: 'boolean', default: false },
+        limit: { type: 'number', default: 8 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_funding_rates',
+    path: '/api/v1/router/tools/funding-rates',
+    method: 'POST',
+    priceSats: 15,
+    priceUsd: 0.0141,
+    freeTrialEligible: false,
+    description: 'Perp Funding Rates & Long/Short Crowding Radar via Hyperliquid (15 Sats / $0.0141 USDC). Returns hourly/APR funding rates & OI.',
+    parameters: {
+      type: 'object',
+      properties: {
+        symbol: { type: 'string', description: 'Optional ticker e.g. BTC, ETH, SOL.' },
+        limit: { type: 'number', default: 10 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_farcaster_pulse',
+    path: '/api/v1/router/tools/farcaster-pulse',
+    method: 'POST',
+    priceSats: 15,
+    priceUsd: 0.0141,
+    freeTrialEligible: false,
+    description: 'Base, Farcaster & Clanker Ecosystem Token Pulse (15 Sats / $0.0141 USDC). Tracks trending Base/Clanker/Virtuals tokens & AI brief.',
+    parameters: {
+      type: 'object',
+      properties: {
+        chain: { type: 'string', default: 'base' },
+        query: { type: 'string', default: 'clanker virtuals base agent' },
+        limit: { type: 'number', default: 8 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_daily_brief',
+    path: '/api/v1/router/tools/daily-brief',
+    method: 'POST',
+    priceSats: 20,
+    priceUsd: 0.0189,
+    freeTrialEligible: false,
+    description: 'Cron-Ready Daily AI/Crypto/Macro Intelligence Brief (20 Sats / $0.0189 USDC). BTC/ETH/SOL, Fear & Greed, HN & trending repos.',
+    parameters: {
+      type: 'object',
+      properties: {
+        language: { type: 'string', default: 'en' },
+        focus: { type: 'string', default: 'all' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_monitor_watch',
+    path: '/api/v1/router/tools/monitor-watch',
+    method: 'POST',
+    priceSats: 15,
+    priceUsd: 0.0141,
+    freeTrialEligible: false,
+    description: 'Stateful URL/GitHub/Token Change & Diff Monitor (15 Sats / $0.0141 USDC). Persists snapshots and returns exact diffs.',
+    parameters: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', default: 'check' },
+        targetType: { type: 'string', default: 'url' },
+        target: { type: 'string' },
+        namespace: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_social_pulse',
+    path: '/api/v1/router/tools/social-pulse',
+    method: 'POST',
+    priceSats: 25,
+    priceUsd: 0.0236,
+    freeTrialEligible: false,
+    description: 'Live HackerNews, Reddit & GitHub Sentiment Radar (25 Sats / $0.0236 USDC). Returns momentum & AI narrative synthesis.',
+    parameters: {
+      type: 'object',
+      properties: {
+        topic: { type: 'string' },
+        limit: { type: 'number', default: 6 },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['topic']
+    }
+  },
+  {
+    name: 'freedom_weather_geo',
+    path: '/api/v1/router/tools/weather-geo',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Global Live Weather, 7-Day Forecast & Timezone Geo Intel (10 Sats / $0.0094 USDC).',
+    parameters: {
+      type: 'object',
+      properties: {
+        city: { type: 'string' },
+        days: { type: 'number', default: 3 },
+        units: { type: 'string', default: 'metric' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_horoscope',
+    path: '/api/v1/router/tools/horoscope',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Daily/Weekly/Monthly Astrological Horoscope EN/ES with real lunar phase & scores (10 Sats / $0.0094 USDC).',
+    parameters: {
+      type: 'object',
+      properties: {
+        sign: { type: 'string', description: 'Zodiac sign e.g. leo, aries, tauro.' },
+        period: { type: 'string', default: 'daily' },
+        language: { type: 'string', default: 'en' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_tarot_oracle',
+    path: '/api/v1/router/tools/tarot-oracle',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: '22 Major Arcana Tarot Draw & Numerology Oracle EN/ES (10 Sats / $0.0094 USDC).',
+    parameters: {
+      type: 'object',
+      properties: {
+        spread: { type: 'string', default: 'three_card' },
+        question: { type: 'string' },
+        language: { type: 'string', default: 'en' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_sports_scores',
+    path: '/api/v1/router/tools/sports-scores',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Live Global Sports Scoreboard for NFL, NBA, MLB, NHL, EPL, LaLiga, LigaMX, UCL & UFC (10 Sats / $0.0094 USDC).',
+    parameters: {
+      type: 'object',
+      properties: {
+        league: { type: 'string', default: 'nba' },
+        limit: { type: 'number', default: 10 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_fx_remittance',
+    path: '/api/v1/router/tools/fx-remittance',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Live USD/MXN/EUR/GBP + USDC + BTC/Sats FX & Remittance Calculator (5 Sats / $0.005 USDC).',
+    parameters: {
+      type: 'object',
+      properties: {
+        amount: { type: 'number', default: 100 },
+        from: { type: 'string', default: 'USD' },
+        to: { type: 'string', default: 'MXN' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_loyalty_status',
+    path: '/api/v1/router/loyalty',
+    method: 'GET',
+    priceSats: 0,
+    priceUsd: 0,
+    freeTrialEligible: true,
+    description: 'FREE (0 Sats) Frequent Agent Club & Top-Up Bonus rules: 5% instant cashback + 10%-25% automatic discounts + up to +30% prepaid bonuses.',
+    parameters: {
+      type: 'object',
+      properties: {}
+    }
   }
 ];
 
