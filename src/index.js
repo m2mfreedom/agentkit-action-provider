@@ -236,10 +236,10 @@ export const AGENTKIT_TOOLS = [
     name: 'freedom_base_gas_tx',
     path: '/api/v1/router/tools/base-gas-tx',
     method: 'POST',
-    priceSats: 5,
-    priceUsd: 0.005,
+    priceSats: 2,
+    priceUsd: 0.002,
     freeTrialEligible: false,
-    description: 'Base L2 Live Gas Fee Estimator, Basename Lookup & Tx Decoder (5 Sats / $0.005 USDC). Estimates Base ETH/USDC/swap USD fees & decodes Base txs.',
+    description: 'Base L2 Live Gas Fee Estimator, Basename Lookup & Tx Decoder (2 Sats / $0.002 USDC Micro-Tier). Estimates Base ETH/USDC/swap USD fees & decodes Base txs.',
     parameters: {
       type: 'object',
       properties: {
@@ -442,6 +442,154 @@ export const AGENTKIT_TOOLS = [
         amount: { type: 'number', default: 100 },
         from: { type: 'string', default: 'USD' },
         to: { type: 'string', default: 'MXN' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_price_tick',
+    path: '/api/v1/router/tools/price-tick',
+    method: 'POST',
+    priceSats: 1,
+    priceUsd: 0.001,
+    freeTrialEligible: false,
+    description: 'Ultra-Fast Batch Crypto & Base/Solana Price Tick ($0.001 USDC / 1 Sat Micro-Tier). Up to 20 tickers or 10 contract addresses in 1 call.',
+    parameters: {
+      type: 'object',
+      properties: {
+        symbols: { type: 'array', description: 'Up to 20 symbols e.g. ["BTC","ETH","SOL","AERO","VIRTUAL"].' },
+        addresses: { type: 'array', description: 'Optional up to 10 EVM/Solana contract addresses.' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_tx_simulate',
+    path: '/api/v1/router/tools/tx-simulate',
+    method: 'POST',
+    priceSats: 2,
+    priceUsd: 0.002,
+    freeTrialEligible: false,
+    description: 'Read-Only EVM Pre-Trade Transaction Simulator ($0.002 USDC / 2 Sats). Runs eth_call & estimateGas on Base/ETH/Arb/OP/Polygon with revert decoding.',
+    parameters: {
+      type: 'object',
+      required: ['to'],
+      properties: {
+        chain: { type: 'string', default: 'base' },
+        to: { type: 'string', description: 'Target EVM contract/recipient 0x address.' },
+        from: { type: 'string' },
+        data: { type: 'string' },
+        value: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_name_resolve',
+    path: '/api/v1/router/tools/name-resolve',
+    method: 'POST',
+    priceSats: 2,
+    priceUsd: 0.002,
+    freeTrialEligible: false,
+    description: 'Batch Basename (.base.eth) & ENS Resolver ($0.002 USDC / 2 Sats). Resolves up to 15 names or 0x reverse lookups in parallel.',
+    parameters: {
+      type: 'object',
+      properties: {
+        names: { type: 'array', description: 'Up to 15 .base.eth, .eth names or 0x addresses.' },
+        name: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_dex_quote',
+    path: '/api/v1/router/tools/dex-quote',
+    method: 'POST',
+    priceSats: 3,
+    priceUsd: 0.003,
+    freeTrialEligible: false,
+    description: 'Read-Only Multi-DEX Swap Quote & Slippage Estimator ($0.003 USDC / 3 Sats). Best swap route across Base, EVM & Solana.',
+    parameters: {
+      type: 'object',
+      properties: {
+        chain: { type: 'string', default: 'base' },
+        sellToken: { type: 'string', default: 'ETH' },
+        buyToken: { type: 'string', default: 'USDC' },
+        amount: { type: 'number', default: 1 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_wallet_balances',
+    path: '/api/v1/router/tools/wallet-balances',
+    method: 'POST',
+    priceSats: 3,
+    priceUsd: 0.003,
+    freeTrialEligible: false,
+    description: 'Multi-Token ERC-20 & Solana SPL Wallet Portfolio ($0.003 USDC / 3 Sats). Native + token balances & live USD valuation.',
+    parameters: {
+      type: 'object',
+      required: ['address'],
+      properties: {
+        address: { type: 'string', description: 'Valid EVM 0x... or Solana wallet address.' },
+        chain: { type: 'string' },
+        tokens: { type: 'array' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_honeypot_guard',
+    path: '/api/v1/router/tools/honeypot-guard',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Pre-Trade Honeypot, Rug & Tax Risk Guard ($0.005 USDC / 5 Sats). Checks buy/sell tax, honeypot simulation, owner privileges & DEX liquidity.',
+    parameters: {
+      type: 'object',
+      required: ['address'],
+      properties: {
+        address: { type: 'string', description: 'Token contract (0x...) or Solana SPL mint address.' },
+        chain: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_base_arb',
+    path: '/api/v1/router/tools/base-arb',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Base Multi-DEX Liquidity & Spread Arbitrage Scanner ($0.005 USDC / 5 Sats). Compares Aerodrome, Uniswap, AlienBase & BaseSwap in bps.',
+    parameters: {
+      type: 'object',
+      properties: {
+        token: { type: 'string' },
+        minLiquidityUsd: { type: 'number', default: 50000 },
+        limit: { type: 'number', default: 6 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_micro_llm',
+    path: '/api/v1/router/tools/micro-llm',
+    method: 'POST',
+    priceSats: 2,
+    priceUsd: 0.002,
+    freeTrialEligible: false,
+    description: 'Micro-LLM Fast Inference Tier 20B/27B ($0.002 USDC / 2 Sats). Ultra-cheap completion for agent classification, JSON formatting & triage.',
+    parameters: {
+      type: 'object',
+      properties: {
+        prompt: { type: 'string' },
+        system: { type: 'string' },
+        max_tokens: { type: 'number', default: 160 },
+        jsonMode: { type: 'boolean' },
         dryRun: { type: 'boolean' }
       }
     }

@@ -7,15 +7,15 @@ import {
   BASE_TREASURY_ADDRESS
 } from '../src/index.js';
 
-test('M2MFreedomActionProvider exposes 24 AgentKit actions and supports all networks', () => {
+test('M2MFreedomActionProvider exposes 32 AgentKit actions and supports all networks', () => {
   const provider = m2mFreedomActionProvider();
   assert.ok(provider instanceof M2MFreedomActionProvider);
   assert.equal(provider.name, 'm2m-freedom');
   assert.equal(provider.supportsNetwork({ networkId: 'base-mainnet' }), true);
 
   const actions = provider.getActions();
-  assert.equal(actions.length, 24);
-  assert.equal(AGENTKIT_TOOLS.length, 24);
+  assert.equal(actions.length, 32);
+  assert.equal(AGENTKIT_TOOLS.length, 32);
 
   for (const act of actions) {
     assert.ok(act.name);
