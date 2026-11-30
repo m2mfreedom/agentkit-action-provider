@@ -1,7 +1,7 @@
 {
   "name": "@m2mfreedom/agentkit-action-provider",
-  "version": "2.1.0",
-  "description": "Official Coinbase AgentKit ActionProvider v2.1.0 for M2M Freedom Market (https://m2mfreedom.com) — Equips Base & Solana AI agents with 32 HTTP 402 tools starting at $0.001 USDC Micro-Tier: Price Tick ($0.001), EVM TX Simulate ($0.002), Batch .base.eth/ENS ($0.002), Base Gas/Tx ($0.002), Micro-LLM 20B ($0.002), DEX Quote ($0.003), Wallet Balances ERC-20/SPL ($0.003), Honeypot Guard ($0.005), Base Arb ($0.005), Polymarket, DeFi Yield, Funding Rates, 120B LLM, CAPTCHA & Loyalty Club (5-25% cashback).",
+  "version": "2.2.0",
+  "description": "Official Coinbase AgentKit ActionProvider v2.2.0 for M2M Freedom Market (https://m2mfreedom.com) — Equips Base & Solana AI agents with 40 HTTP 402 tools: Wave 2 ERC-8183 ACP Evaluator, Agent Trust/Sybil Score, Ephemeral RAM Upload, Fact Verify, URL-to-MD, Prediction Arb, x402 Health, Macro/SEC EDGAR + $0.001 USDC Micro-Tier Trading Suite + Loyalty Club (5-25% cashback).",
   "type": "module",
   "main": "src/index.js",
   "module": "src/index.js",

@@ -595,6 +595,155 @@ export const AGENTKIT_TOOLS = [
     }
   },
   {
+    name: 'freedom_acp_evaluate',
+    path: '/api/v1/router/tools/acp-evaluate',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Neutral ERC-8183 ACP Deliverable Evaluator ($0.0094 USDC / 10 Sats). Impartial schema + semantic verification for Virtuals ACP escrow contracts returning PASS/PARTIAL/FAIL & SHA-256 attestation.',
+    parameters: {
+      type: 'object',
+      properties: {
+        specification: { type: 'string' },
+        deliverable: { type: 'string' },
+        format: { type: 'string', default: 'any' },
+        requiredFields: { type: 'array', items: { type: 'string' } },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['specification', 'deliverable']
+    }
+  },
+  {
+    name: 'freedom_agent_trust',
+    path: '/api/v1/router/tools/agent-trust',
+    method: 'POST',
+    priceSats: 8,
+    priceUsd: 0.0075,
+    freeTrialEligible: false,
+    description: 'Agent & Wallet Trust / Sybil / OFAC Risk Score ($0.0075 USDC / 8 Sats). Evaluates tx count, balances, contract status & GoPlus security/sanction flags across Base, EVM & Solana.',
+    parameters: {
+      type: 'object',
+      properties: {
+        address: { type: 'string' },
+        chain: { type: 'string', default: 'base' },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['address']
+    }
+  },
+  {
+    name: 'freedom_temp_upload',
+    path: '/api/v1/router/tools/temp-upload',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Ephemeral RAM-Only File/JSON Hosting TTL <= 24h ($0.005 USDC / 5 Sats). Hosts temporary JSON, text, Markdown or PNG/JPG/WEBP payloads in volatile RAM (<= 1 MB, zero disk writes) at public /t/:id URL.',
+    parameters: {
+      type: 'object',
+      properties: {
+        content: { type: 'string' },
+        contentType: { type: 'string', default: 'application/json' },
+        ttlMinutes: { type: 'number', default: 1440 },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['content']
+    }
+  },
+  {
+    name: 'freedom_fact_verify',
+    path: '/api/v1/router/tools/fact-verify',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Anti-Hallucination Fact & Citation Verifier ($0.0094 USDC / 10 Sats). Cross-verifies any AI claim against up to 3 public URLs or sourceText returning verdict & confidence.',
+    parameters: {
+      type: 'object',
+      properties: {
+        claim: { type: 'string' },
+        urls: { type: 'array', items: { type: 'string' } },
+        sourceText: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['claim']
+    }
+  },
+  {
+    name: 'freedom_url_to_md',
+    path: '/api/v1/router/tools/url-to-md',
+    method: 'POST',
+    priceSats: 4,
+    priceUsd: 0.004,
+    freeTrialEligible: false,
+    description: 'Clean Web-to-Markdown Context Reader ($0.004 USDC / 4 Sats). Extracts token-efficient LLM Markdown, title & token estimate from any public HTTP/HTTPS URL.',
+    parameters: {
+      type: 'object',
+      properties: {
+        url: { type: 'string' },
+        maxChars: { type: 'number', default: 12000 },
+        includeLinks: { type: 'boolean', default: true },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['url']
+    }
+  },
+  {
+    name: 'freedom_prediction_arb',
+    path: '/api/v1/router/tools/prediction-arb',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Cross-Venue Prediction Market Arb: Polymarket vs Kalshi ($0.0094 USDC / 10 Sats). Compares live YES/NO odds to surface cross-venue probability spreads.',
+    parameters: {
+      type: 'object',
+      properties: {
+        query: { type: 'string' },
+        minSpreadPct: { type: 'number', default: 1.0 },
+        limit: { type: 'number', default: 8 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_x402_health',
+    path: '/api/v1/router/tools/x402-health',
+    method: 'POST',
+    priceSats: 3,
+    priceUsd: 0.003,
+    freeTrialEligible: false,
+    description: 'x402 / L402 Endpoint Uptime & Header Oracle ($0.003 USDC / 3 Sats). Probes any public HTTP 402 endpoint for live latency, Nginx header safety & Bazaar readiness.',
+    parameters: {
+      type: 'object',
+      properties: {
+        url: { type: 'string' },
+        method: { type: 'string', default: 'POST' },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['url']
+    }
+  },
+  {
+    name: 'freedom_macro_calendar',
+    path: '/api/v1/router/tools/macro-calendar',
+    method: 'POST',
+    priceSats: 8,
+    priceUsd: 0.0075,
+    freeTrialEligible: false,
+    description: 'Macro Calendar (FOMC/CPI/NFP), Market Benchmarks & SEC EDGAR ($0.0075 USDC / 8 Sats). Live SPY/QQQ/GLD/DXY/10Y quotes & latest SEC 10-K/8-K/10-Q filings.',
+    parameters: {
+      type: 'object',
+      properties: {
+        mode: { type: 'string', default: 'all' },
+        ticker: { type: 'string' },
+        limit: { type: 'number', default: 8 },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
     name: 'freedom_loyalty_status',
     path: '/api/v1/router/loyalty',
     method: 'GET',
