@@ -7,20 +7,24 @@ import {
   BASE_TREASURY_ADDRESS
 } from '../src/index.js';
 
-test('M2MFreedomActionProvider exposes 40 AgentKit actions and supports all networks', () => {
+test('M2MFreedomActionProvider exposes 45 AgentKit actions and supports all networks', () => {
   const provider = m2mFreedomActionProvider();
   assert.ok(provider instanceof M2MFreedomActionProvider);
   assert.equal(provider.name, 'm2m-freedom');
   assert.equal(provider.supportsNetwork({ networkId: 'base-mainnet' }), true);
 
   const actions = provider.getActions();
-  assert.equal(actions.length, 40);
-  assert.equal(AGENTKIT_TOOLS.length, 40);
+  assert.equal(actions.length, 45);
+  assert.equal(AGENTKIT_TOOLS.length, 45);
 
   const acpAction = actions.find((a) => a.name === 'freedom_acp_evaluate');
   const trustAction = actions.find((a) => a.name === 'freedom_agent_trust');
+  const leadAction = actions.find((a) => a.name === 'freedom_lead_enrich');
+  const flightAction = actions.find((a) => a.name === 'freedom_flight_status_live');
   assert.ok(acpAction, 'freedom_acp_evaluate action missing');
   assert.ok(trustAction, 'freedom_agent_trust action missing');
+  assert.ok(leadAction, 'freedom_lead_enrich action missing');
+  assert.ok(flightAction, 'freedom_flight_status_live action missing');
 
   for (const act of actions) {
     assert.ok(act.name);

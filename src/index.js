@@ -744,6 +744,101 @@ export const AGENTKIT_TOOLS = [
     }
   },
   {
+    name: 'freedom_lead_enrich',
+    path: '/api/v1/router/tools/lead-enrich',
+    method: 'POST',
+    priceSats: 15,
+    priceUsd: 0.0141,
+    freeTrialEligible: false,
+    description: 'B2B Domain & Tech Stack Lead Enrichment ($0.0141 USDC / 15 Sats). DNS MX/SPF/DMARC, RDAP, 25+ tech stack signatures & generic role contacts only (zero personal PII).',
+    parameters: {
+      type: 'object',
+      properties: {
+        domain: { type: 'string' },
+        includeAiSummary: { type: 'boolean', default: true },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['domain']
+    }
+  },
+  {
+    name: 'freedom_viral_copy_engine',
+    path: '/api/v1/router/tools/viral-copy-engine',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Algorithmic Viral Copy & Hook Engine ($0.0094 USDC / 10 Sats). Generate and score copy variants for X, Farcaster, LinkedIn & Telegram (EN/ES).',
+    parameters: {
+      type: 'object',
+      properties: {
+        topic: { type: 'string' },
+        platform: { type: 'string', default: 'x' },
+        tone: { type: 'string', default: 'builder' },
+        language: { type: 'string', default: 'en' },
+        variants: { type: 'number', default: 3 },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['topic']
+    }
+  },
+  {
+    name: 'freedom_flight_status_live',
+    path: '/api/v1/router/tools/flight-status-live',
+    method: 'POST',
+    priceSats: 8,
+    priceUsd: 0.0075,
+    freeTrialEligible: false,
+    description: 'Live ADS-B Flight Telemetry, FAA Delays & NOAA Weather ($0.0075 USDC / 8 Sats). Live aircraft position, US FAA airport delays & METAR/TAF aviation weather.',
+    parameters: {
+      type: 'object',
+      properties: {
+        mode: { type: 'string' },
+        flight: { type: 'string' },
+        airport: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_trivia_daily_feed',
+    path: '/api/v1/router/tools/trivia-daily-feed',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.0047,
+    freeTrialEligible: false,
+    description: 'Verified Trivia & Quiz Feed for Bots ($0.0047 USDC / 5 Sats). Multi-category trivia with shuffled options & SHA-256 answer hashes (EN/ES).',
+    parameters: {
+      type: 'object',
+      properties: {
+        count: { type: 'number', default: 5 },
+        category: { type: 'string', default: 'any' },
+        difficulty: { type: 'string', default: 'any' },
+        language: { type: 'string', default: 'en' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
+    name: 'freedom_macro_nutrition_api',
+    path: '/api/v1/router/tools/macro-nutrition-api',
+    method: 'POST',
+    priceSats: 10,
+    priceUsd: 0.0094,
+    freeTrialEligible: false,
+    description: 'Barcode, Meal Text & Zero-Residue Photo Macro Nutrition ($0.0094 USDC / 10 Sats). OpenFoodFacts barcode lookup, meal text macros & buffer-zeroed photo estimation.',
+    parameters: {
+      type: 'object',
+      properties: {
+        barcode: { type: 'string' },
+        meal: { type: 'string' },
+        imageUrl: { type: 'string' },
+        imageBase64: { type: 'string' },
+        dryRun: { type: 'boolean' }
+      }
+    }
+  },
+  {
     name: 'freedom_loyalty_status',
     path: '/api/v1/router/loyalty',
     method: 'GET',
