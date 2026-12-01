@@ -839,6 +839,69 @@ export const AGENTKIT_TOOLS = [
     }
   },
   {
+    name: 'freedom_swap_build',
+    path: '/api/v1/router/tools/swap-build',
+    method: 'POST',
+    priceSats: 5,
+    priceUsd: 0.005,
+    freeTrialEligible: false,
+    description: 'Non-Custodial Safe Swap Builder ($0.0050 USDC / 5 Sats + 0.45% fee). Unsigned EVM/Solana calldata with Chainalysis/GoPlus/OFAC AML guard, honeypot check & exact approvals.',
+    parameters: {
+      type: 'object',
+      properties: {
+        chain: { type: 'string', default: 'base' },
+        sellToken: { type: 'string' },
+        buyToken: { type: 'string' },
+        amount: { type: 'number' },
+        userAddress: { type: 'string' },
+        slippageBps: { type: 'number', default: 50 },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['sellToken', 'buyToken', 'amount', 'userAddress']
+    }
+  },
+  {
+    name: 'freedom_bridge_build',
+    path: '/api/v1/router/tools/bridge-build',
+    method: 'POST',
+    priceSats: 8,
+    priceUsd: 0.0075,
+    freeTrialEligible: false,
+    description: 'Non-Custodial Cross-Chain Bridge Builder ($0.0075 USDC / 8 Sats + 0.50% fee). Base<->Solana<->EVM bridge calldata via Relay/LI.FI with dual AML screening & free tracking.',
+    parameters: {
+      type: 'object',
+      properties: {
+        fromChain: { type: 'string', default: 'base' },
+        toChain: { type: 'string', default: 'solana' },
+        fromToken: { type: 'string', default: 'USDC' },
+        toToken: { type: 'string', default: 'USDC' },
+        amount: { type: 'number' },
+        userAddress: { type: 'string' },
+        recipient: { type: 'string' },
+        slippageBps: { type: 'number', default: 50 },
+        dryRun: { type: 'boolean' }
+      },
+      required: ['fromChain', 'toChain', 'amount', 'userAddress', 'recipient']
+    }
+  },
+  {
+    name: 'freedom_swap_status',
+    path: '/api/v1/router/tools/swap-status',
+    method: 'GET',
+    priceSats: 0,
+    priceUsd: 0,
+    freeTrialEligible: true,
+    description: 'FREE (0 Sats) Cross-Chain Bridge & Swap Status Oracle: poll Relay requestId or LI.FI txHash completion and refund state.',
+    parameters: {
+      type: 'object',
+      properties: {
+        provider: { type: 'string', default: 'relay' },
+        requestId: { type: 'string' },
+        txHash: { type: 'string' }
+      }
+    }
+  },
+  {
     name: 'freedom_loyalty_status',
     path: '/api/v1/router/loyalty',
     method: 'GET',
