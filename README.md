@@ -44,6 +44,14 @@ In addition to the 10 core actions (`freedom_llm_inference`, `freedom_semantic_e
 
 ---
 
+## 📦 Install
+
+```bash
+npm install @m2mfreedom/agentkit-action-provider
+```
+
+---
+
 ## 🚀 Usage with `@coinbase/agentkit`
 
 ```ts
@@ -94,6 +102,8 @@ LIVE=1 npm test
 
 ## 🔗 Official M2M Freedom Market Treasury & Discovery
 - **Gateway:** [https://m2mfreedom.com](https://m2mfreedom.com)
+- **IDE & Bot Starter Templates:** [https://www.m2mfreedom.com/templates](https://www.m2mfreedom.com/templates)
+- **Free 0-Sat Swap Fee Calculator:** [https://m2mfreedom.com/api/v1/free/swap-fee-calculator](https://m2mfreedom.com/api/v1/free/swap-fee-calculator)
 - **Base Mainnet USDC (`eip155:8453`):** `0x50A9f6256F1d9c20E5Bc76FED6eEdB65C1219D34`
 - **Solana Mainnet USDC:** `3vNDgwYpnFyJ16MLkekifB6FNVrFdCCUKmUsgqGd64TZ`
 - **Lightning Address (L402):** `Lordbryce@coinos.io`
